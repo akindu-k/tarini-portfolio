@@ -5,13 +5,32 @@ import TiltCard from './TiltCard'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState('idle') // idle | loading | success | error
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
-  const handleSubmit = (e) => {
+
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setSent(true)
-    setForm({ name: '', email: '', message: '' })
+    setStatus('loading')
+
+    const data = new FormData()
+    data.append('access_key', import.meta.env.VITE_WEB3FORMS_KEY)
+    data.append('name', form.name)
+    data.append('email', form.email)
+    data.append('message', form.message)
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
+      const json = await res.json()
+      if (json.success) {
+        setStatus('success')
+        setForm({ name: '', email: '', message: '' })
+      } else {
+        setStatus('error')
+      }
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -83,7 +102,7 @@ export default function Contact() {
 
           <motion.div variants={slideRight} initial="hidden" whileInView="visible" viewport={viewport}>
             <TiltCard className="glass-card rounded-2xl p-8" intensity={6}>
-              {sent ? (
+              {status === 'success' ? (
                 <motion.div
                   className="text-center py-8"
                   initial={{ opacity: 0, scale: 0.9 }}
@@ -103,7 +122,7 @@ export default function Contact() {
                   </motion.div>
                   <h3 className="text-lg font-bold text-white mb-2">Message Sent!</h3>
                   <p className="text-slate-400 text-sm">Thank you for reaching out. I'll get back to you soon.</p>
-                  <button onClick={() => setSent(false)} className="mt-5 text-sm text-blue-400 hover:underline cursor-pointer">
+                  <button onClick={() => setStatus('idle')} className="mt-5 text-sm text-blue-400 hover:underline cursor-pointer">
                     Send another message
                   </button>
                 </motion.div>
@@ -137,14 +156,28 @@ export default function Contact() {
                       className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-slate-200 text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/40 transition resize-none"
                     />
                   </div>
+                  {status === 'error' && (
+                    <p className="text-red-400 text-sm text-center -mt-1">
+                      Something went wrong. Please try again.
+                    </p>
+                  )}
                   <motion.button
                     type="submit"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.97 }}
-                    className="w-full py-3 text-white font-semibold rounded-xl cursor-pointer"
+                    disabled={status === 'loading'}
+                    whileHover={status !== 'loading' ? { scale: 1.02 } : {}}
+                    whileTap={status !== 'loading' ? { scale: 0.97 } : {}}
+                    className="w-full py-3 text-white font-semibold rounded-xl cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     style={{ background: 'linear-gradient(90deg, #3b82f6, #6366f1)', boxShadow: '0 4px 20px rgba(99,102,241,0.35)' }}
                   >
-                    Send Message
+                    {status === 'loading' ? (
+                      <>
+                        <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
+                        </svg>
+                        Sending…
+                      </>
+                    ) : 'Send Message'}
                   </motion.button>
                 </form>
               )}
