@@ -12,7 +12,7 @@ export default function Footer() {
         Designed &amp; built by{' '}
         <span className="font-medium text-transparent bg-clip-text"
           style={{ backgroundImage: 'linear-gradient(90deg, #60a5fa, #818cf8)' }}>
-          Tarini Kalnsooriya
+          Tarini Kalansooriya
         </span>
       </motion.p>
       <p className="text-slate-700 text-xs">© {new Date().getFullYear()} All rights reserved.</p>

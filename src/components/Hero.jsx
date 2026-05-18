@@ -109,7 +109,7 @@ export default function Hero() {
               className="text-transparent bg-clip-text"
               style={{ backgroundImage: 'linear-gradient(90deg, #60a5fa, #818cf8)' }}
             >
-              Kalnsooriya
+              Kalansooriya
             </span>
           </motion.h1>
           <motion.p variants={fadeUp} className="text-lg text-slate-300 mb-2 font-medium">
@@ -209,7 +209,7 @@ export default function Hero() {
               >
                 <img
                   src="/tarini.jpeg"
-                  alt="Tarini Kalnsooriya"
+                  alt="Tarini Kalansooriya"
                   className="w-full h-full object-cover object-top"
                 />
               </div>

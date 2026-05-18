@@ -33,9 +33,9 @@ export default function About() {
             <TiltCard className="glass-card rounded-2xl p-8 text-center" intensity={8}>
               <motion.div className="w-28 h-28 rounded-full overflow-hidden mx-auto mb-5 border-4 border-white/10 shadow-md"
                 whileHover={{ scale: 1.05 }}>
-                <img src="/tarini.jpeg" alt="Tarini Kalnsooriya" className="w-full h-full object-cover object-top" />
+                <img src="/tarini.jpeg" alt="Tarini Kalansooriya" className="w-full h-full object-cover object-top" />
               </motion.div>
-              <h3 className="text-xl font-bold text-white mb-1">Tarini Kalnsooriya</h3>
+              <h3 className="text-xl font-bold text-white mb-1">Tarini Kalansooriya</h3>
               <p className="text-transparent bg-clip-text text-sm font-medium mb-4"
                 style={{ backgroundImage: 'linear-gradient(90deg, #60a5fa, #818cf8)' }}>
                 Textile &amp; Apparel Engineering
