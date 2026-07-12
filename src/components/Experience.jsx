@@ -4,12 +4,60 @@ import TiltCard from './TiltCard'
 
 const experiences = [
   {
-    role: 'Member of Corporate Development Pillar',
-    company: 'MoraSpirit',
-    period: 'May 2024 – Present',
+    role: 'Secretary',
+    company: 'Leo Club of University of Moratuwa',
+    period: '2026/27',
     description:
-      'Contributing to the Corporate Development Pillar at MoraSpirit, focusing on organizational growth, event planning, and fostering community engagement within the university.',
+      'Managing all club documentation and reporting, including meeting agendas, minutes, records, and submissions to the Leo District.',
+    tags: ['Leadership', 'Documentation', 'Leo Club'],
+  },
+  {
+    role: 'Industry Orientation Programme',
+    company: 'MAS Unichela, Koggala EPZ',
+    period: 'Apr 2026',
+    description:
+      'Factory visit covering production operations and quality assurance processes at MAS Holdings.',
+    tags: ['Industry Visit', 'Production', 'Quality Assurance'],
+  },
+  {
+    role: 'Assistant Secretary',
+    company: 'Leo Club of University of Moratuwa',
+    period: '2025/26',
+    description:
+      'Supported documentation and official reporting for nearly 100 projects across the Leoistic year. Prepared meeting agendas and minutes and maintained structured club records.',
+    tags: ['Leadership', 'Documentation', 'Leo Club'],
+  },
+  {
+    role: 'Field Visit',
+    company: 'Ocean Lanka',
+    period: 'Oct 2025',
+    description:
+      'Observed knitting mill operations and fabric production workflows firsthand at Ocean Lanka (Pvt) Ltd.',
+    tags: ['Industry Visit', 'Knitting', 'Fabric Production'],
+  },
+  {
+    role: 'Industry Orientation Programme',
+    company: 'MAS Unichela, Koggala EPZ',
+    period: 'Jan 2025',
+    description:
+      'Comprehensive exposure to factory operations: cutting, production, work-study, quality control, finishing, packaging, and fabric and accessory inspection.',
+    tags: ['Industry Visit', 'Production', 'Quality Control'],
+  },
+  {
+    role: 'Member, Corporate Development Pillar',
+    company: 'MoraSpirit Initiative, University of Moratuwa',
+    period: '2024/25',
+    description:
+      'Contributed to corporate development initiatives within the university; recognized as Best Pillar Member for January 2025.',
     tags: ['Leadership', 'Corporate Development', 'Community'],
+  },
+  {
+    role: 'School Leadership Roles',
+    company: 'Southlands College, Galle',
+    period: '2017 – 2022',
+    description:
+      'Served as Junior and Senior Prefect and elected House Captain, leading student welfare and house activities.',
+    tags: ['Leadership', 'School'],
   },
 ]
 

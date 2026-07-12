@@ -3,12 +3,19 @@ import { fadeUp, slideLeft, slideRight, stagger, scaleIn, viewport } from '../li
 import TiltCard from './TiltCard'
 
 const interests = [
-  { label: 'Fabric Technology', icon: '🧵' },
-  { label: 'Sustainable Textiles', icon: '🌿' },
-  { label: 'Garment Manufacturing', icon: '👗' },
-  { label: 'HR Management', icon: '👥' },
+  { label: 'Merchandising', icon: '🛍️' },
+  { label: 'Product Development', icon: '🧵' },
+  { label: 'Supplier Management', icon: '🤝' },
   { label: 'Leadership', icon: '🌟' },
-  { label: 'Research', icon: '🔬' },
+  { label: 'Public Speaking', icon: '🎤' },
+  { label: 'Documentation', icon: '📝' },
+]
+
+const achievements = [
+  'Best Pillar Member — Jan 2025, Corporate Development Pillar, MoraSpirit Initiative',
+  'Speech Crafters Program graduate, Colombo Toastmasters Club',
+  'House Captain — Southlands College, Galle',
+  'Skills for Work — personal grooming & soft skills workshop',
 ]
 
 export default function About() {
@@ -46,7 +53,7 @@ export default function About() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
-                  Sri Lanka
+                  Galle, Sri Lanka
                 </span>
                 <span className="flex items-center justify-center gap-2">
                   <svg className="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -60,15 +67,18 @@ export default function About() {
 
           <motion.div className="flex-1" variants={slideRight} initial="hidden" whileInView="visible" viewport={viewport}>
             <p className="text-slate-300 text-lg leading-relaxed mb-6">
-              Passionate Textile and Apparel Engineering undergraduate with a keen interest in fabric technology,
-              sustainable textiles, and innovative garment manufacturing. Eager to apply technical knowledge and
-              creativity to the evolving fashion and textile industry.
+              Enthusiastic and hardworking undergraduate pursuing a BSc (Hons) in Textile and Apparel Engineering
+              at the University of Moratuwa, while pursuing CIMA, with a strong interest in merchandising, product
+              development, and apparel management. Possesses industry exposure and practical knowledge in apparel
+              production processes, product development, sourcing, and cross-functional collaboration.
             </p>
             <p className="text-slate-400 leading-relaxed mb-8">
-              Open to learning, collaboration, and new opportunities. I believe in combining engineering precision
-              with creative vision to drive meaningful innovation in the textile industry.
+              Demonstrated leadership through active involvement in student organizations and university
+              activities, with strong communication, teamwork, planning, and problem-solving skills. Passionate
+              about contributing to the apparel industry through continuous learning, innovation, and effective
+              management practices.
             </p>
-            <motion.div className="grid grid-cols-2 sm:grid-cols-3 gap-3" variants={stagger} initial="hidden" whileInView="visible" viewport={viewport}>
+            <motion.div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8" variants={stagger} initial="hidden" whileInView="visible" viewport={viewport}>
               {interests.map((item) => (
                 <motion.div
                   key={item.label}
@@ -80,6 +90,18 @@ export default function About() {
                   {item.label}
                 </motion.div>
               ))}
+            </motion.div>
+
+            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={viewport}>
+              <h3 className="text-sm font-bold text-white uppercase tracking-wide mb-3">Achievements &amp; Recognition</h3>
+              <ul className="flex flex-col gap-2">
+                {achievements.map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-sm text-slate-400">
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: 'linear-gradient(90deg, #3b82f6, #818cf8)' }} />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           </motion.div>
         </div>

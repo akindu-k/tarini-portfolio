@@ -4,27 +4,11 @@ import TiltCard from './TiltCard'
 
 const projects = [
   {
-    title: 'Sustainable Fabric Research',
+    title: 'Automatic Smart Window System',
     description:
-      'Explored eco-friendly fabric alternatives and their manufacturing processes, with a focus on reducing environmental impact in the textile supply chain.',
-    tags: ['Research', 'Sustainability', 'Textiles'],
-    emoji: '🌿',
-    status: 'Ongoing',
-  },
-  {
-    title: 'Garment Quality Analysis',
-    description:
-      'Conducted a comparative study on quality control methods in garment manufacturing, analyzing industry standards and best practices for defect reduction.',
-    tags: ['Quality Control', 'Manufacturing', 'Analysis'],
-    emoji: '👗',
-    status: 'Completed',
-  },
-  {
-    title: 'HR Policy Framework',
-    description:
-      'Developed a comprehensive HR policy framework as part of CIPM coursework, covering recruitment, performance management, and employee retention strategies.',
-    tags: ['HR Management', 'Policy', 'Leadership'],
-    emoji: '📋',
+      'Contributed to an Arduino-driven smart window that adjusts automatically based on environmental conditions such as rain and light intensity.',
+    tags: ['Arduino', 'IoT', 'Group Project'],
+    emoji: '🪟',
     status: 'Completed',
   },
 ]
@@ -45,7 +29,7 @@ export default function Projects() {
             style={{ background: 'linear-gradient(90deg, #3b82f6, #818cf8)' }} />
         </motion.div>
 
-        <motion.div className="grid md:grid-cols-3 gap-8" variants={stagger} initial="hidden" whileInView="visible" viewport={viewport}>
+        <motion.div className="grid grid-cols-1 max-w-sm mx-auto gap-8" variants={stagger} initial="hidden" whileInView="visible" viewport={viewport}>
           {projects.map((project) => (
             <motion.div key={project.title} variants={fadeUp}>
               <TiltCard className="glass-card rounded-2xl p-7 flex flex-col h-full" intensity={9}>

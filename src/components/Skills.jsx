@@ -4,30 +4,30 @@ import TiltCard from './TiltCard'
 
 const skillGroups = [
   {
-    category: 'Textile & Apparel',
+    category: 'Core Skills',
     skills: [
-      { name: 'Fabric Technology', level: 80 },
-      { name: 'Garment Manufacturing', level: 75 },
-      { name: 'Sustainable Textiles', level: 70 },
-      { name: 'Fibre Science', level: 72 },
+      { name: 'Leadership & Team Management', level: 88 },
+      { name: 'Communication & Public Speaking', level: 85 },
+      { name: 'Supplier Management', level: 75 },
+      { name: 'Multitasking & Time Management', level: 82 },
+      { name: 'Problem Solving & Critical Thinking', level: 80 },
+      { name: 'Documentation & Reporting', level: 85 },
     ],
   },
   {
-    category: 'Professional',
+    category: 'Technical Skills',
     skills: [
-      { name: 'HR Management', level: 78 },
-      { name: 'Leadership', level: 82 },
-      { name: 'Communication', level: 85 },
-      { name: 'Team Collaboration', level: 88 },
+      { name: 'Textile & Apparel Engineering', level: 78 },
+      { name: 'Human Resource Management', level: 72 },
+      { name: 'Management Accounting (CIMA)', level: 60 },
+      { name: 'Arduino & Basic Electronics', level: 65 },
     ],
   },
   {
-    category: 'Tools & Software',
+    category: 'Languages',
     skills: [
-      { name: 'Microsoft Office', level: 85 },
-      { name: 'Adobe Illustrator', level: 60 },
-      { name: 'Research & Analysis', level: 75 },
-      { name: 'Project Management', level: 70 },
+      { name: 'Sinhala (Native)', level: 100 },
+      { name: 'English (Proficient)', level: 85 },
     ],
   },
 ]
